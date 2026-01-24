@@ -208,14 +208,29 @@ function spawnTarget() {
     gameArea.appendChild(t);
 
     targetTimeout = setTimeout(() => {
+    if (!gameRunning) return;
+
+    // MISS SOUND
+    if (missSound) {
         missSound.currentTime = 0;
-        missSound.play().catch(() => { });
-        gameArea.classList.add("shake");
-        setTimeout(() => gameArea.classList.remove("shake"), 300);
-        combo = 1;
-        comboEl.textContent = combo + "x";
-        spawnTarget();
-    }, 1000);
+        missSound.play().catch(() => {});
+    }
+
+    // 🔥 FORCE VIBRATION SHAKE
+    gameArea.classList.remove("shake");
+    void gameArea.offsetWidth; // force reflow
+    gameArea.classList.add("shake");
+
+    setTimeout(() => gameArea.classList.remove("shake"), 400);
+
+    // RESET COMBO
+    combo = 1;
+    comboEl.textContent = combo + "x";
+
+    // 🔁 KEEP TARGET MOVING
+    spawnTarget();
+
+}, 1000);
 }
 
 // ===== UNLOCK SHAPES =====
