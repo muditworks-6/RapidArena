@@ -82,6 +82,7 @@ h1 {
     justify-content: center;
     align-items: center;
     cursor: pointer;
+
 }
 
 /* HIT / BOUNCE EFFECT */
@@ -104,31 +105,57 @@ h1 {
 }
 
 /* MISS SHAKE */
+/* STRONG VIBRATION EFFECT */
 .shake {
-    animation: shake 0.3s;
+    animation: vibrate 0.4s linear;
 }
 
-@keyframes shake {
+@keyframes vibrate {
     0% {
         transform: translate(0);
     }
 
-    25% {
-        transform: translate(-5px, 0);
+    10% {
+        transform: translate(-4px, 4px);
+    }
+
+    20% {
+        transform: translate(-4px, -4px);
+    }
+
+    30% {
+        transform: translate(4px, 4px);
+    }
+
+    40% {
+        transform: translate(4px, -4px);
     }
 
     50% {
-        transform: translate(5px, 0);
+        transform: translate(-3px, 3px);
     }
 
-    75% {
-        transform: translate(-5px, 0);
+    60% {
+        transform: translate(-3px, -3px);
+    }
+
+    70% {
+        transform: translate(3px, 3px);
+    }
+
+    80% {
+        transform: translate(3px, -3px);
+    }
+
+    90% {
+        transform: translate(-2px, 2px);
     }
 
     100% {
         transform: translate(0);
     }
 }
+
 
 /* ================= HIGHSCORE LEFT ================= */
 #highscoreDisplayLeft {
@@ -232,12 +259,14 @@ body.light-mode {
 .light-mode .target {
     background: #7F4C25;
 }
+
 /* ================== TOGGLE + HIGHSCORE BUTTON COLORS ================== */
 
 /* Dark mode */
 body.dark-mode #themeToggle,
 body.dark-mode #highscoreBtn {
-    background-color: #ff9f1c !important; /* bright orange */
+    background-color: #ff9f1c !important;
+    /* bright orange */
     color: #0b0b0b !important;
     border-color: #ffa500 !important;
 }
@@ -245,7 +274,8 @@ body.dark-mode #highscoreBtn {
 /* Light mode */
 body.light-mode #themeToggle,
 body.light-mode #highscoreBtn {
-    background-color: #D2A679 !important; /* wood-brown */
+    background-color: #D2A679 !important;
+    /* wood-brown */
     color: #fff !important;
     border-color: #A67C52 !important;
 }
