@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reflex Arena</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="dark-mode">
+
+    <h1>🎯 Reflex Arena</h1>
+
+    <!-- Dialog Box -->
+    <div id="dialogBox" class="dialog-box"></div>
+
+    <div class="wrapper">
+
+        <!-- LEFT PANEL : Shapes + Highscore display -->
+        <div class="side-panel shapes-panel">
+            <h2>Shapes</h2>
+            <button class="shape-btn active" data-shape="circle">●</button>
+            <button class="shape-btn locked" data-shape="square">■ 500</button>
+            <button class="shape-btn locked" data-shape="hexagon">⬢ 1000</button>
+            <button class="shape-btn locked" data-shape="bubble">💧 2000</button>
+            <button class="shape-btn locked" data-shape="skull">💀 3000</button>
+            <button class="shape-btn locked" data-shape="disco">🪩 5000</button>
+
+            <!-- Highscore value shows here -->
+            <div id="highscoreDisplayLeft">Highscore: 0</div>
+        </div>
+
+        <!-- CENTER : Game -->
+        <div class="game-container">
+            <div class="top-bar">
+                <div>Score: <span id="score">0</span></div>
+                <div>Combo: <span id="combo">1x</span></div>
+                <div>Time: <span id="time">15</span>s</div>
+            </div>
+
+            <div id="gameArea"></div>
+            <audio id="hitSound" src="hit.mp3" ></audio>
+
+            <div class="controls">
+                <button id="startBtn">Start</button>
+                <button id="stopBtn">Stop</button>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL : Controls + Show Highscore button -->
+        <div class="side-panel controls-panel">
+            <h2>Game Time</h2>
+            <button class="duration-btn" data-time="15">15s</button>
+            <button class="duration-btn" data-time="30">30s</button>
+            <button class="duration-btn" data-time="60">60s</button>
+            <button class="duration-btn" data-time="90">90s</button>
+
+            <h2>Theme</h2>
+            <button id="themeToggle" class="action-btn">Toggle Dark / Light</button>
+
+            <h2>Highscore</h2>
+            <button id="highscoreBtn" class="action-btn">Show Highscore</button>
+        </div>
+
+    </div>
+
+    <audio id="hitSound" preload="auto"
+        src="C:\Users\Mudit\OneDrive\Desktop\WEB DEV - 2\End term project\mixkit-game-ball-tap-2073.wav"></audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
