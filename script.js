@@ -8,11 +8,19 @@ const themeToggle = document.getElementById("themeToggle");
 const highscoreBtn = document.getElementById("highscoreBtn");
 const highscoreDisplayLeft = document.getElementById("highscoreDisplayLeft");
 
-const hitSound = document.getElementById("hitSound");   // ✅ FIX
+const hitSound = document.getElementById("hitSound");
 const missSound = document.getElementById("missSound");
 
+let highScore = 0;
+
+/* LOAD high score from localStorage */
+const savedHighScore = localStorage.getItem("reflexArenaHighScore");
+if (savedHighScore !== null) {
+    highScore = JSON.parse(savedHighScore);
+}
+
 // ===== GAME STATE =====
-let score = 0, combo = 1, highScore = 0;
+let score = 0, combo = 1;
 let gameDuration = 15, timeLeft = 15;
 let gameInterval = null, targetTimeout = null, comboTimeout = null;
 let gameRunning = false, currentShape = "circle";
@@ -113,7 +121,16 @@ function stopGame() {
 // ===== END GAME =====
 function endGame() {
     stopGame();
-    highScore = Math.max(highScore, score);
+
+    if (score > highScore) {
+        highScore = score;
+
+        localStorage.setItem(
+            "reflexArenaHighScore",
+            JSON.stringify(highScore)
+        );
+    }
+
     unlockShapes();
     showDialogue("Game Over! Score: " + score);
 }
