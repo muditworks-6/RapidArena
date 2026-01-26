@@ -279,3 +279,81 @@ body.light-mode #highscoreBtn {
     color: #fff !important;
     border-color: #A67C52 !important;
 }
+
+/* ================== RESPONSIVE BEHAVIOUR ================== */
+
+/* small phones */
+@media (max-width: 480px) {
+
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+
+    .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .left-panel,
+    .right-panel {
+        width: 100%;
+        padding: 12px;
+    }
+
+    #gameArea {
+        width: 100%;
+        height: 280px;
+    }
+
+    button {
+        width: 100%;
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+
+    .stats p {
+        font-size: 0.9rem;
+    }
+}
+
+/* medium devices */
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .container {
+        gap: 20px;
+    }
+
+    .left-panel,
+    .right-panel {
+        padding: 15px;
+    }
+
+    #gameArea {
+        height: 350px;
+    }
+
+    button {
+        font-size: 1rem;
+    }
+}
+
+/* small laptops */
+@media (max-width: 1024px) {
+
+    .container {
+        max-width: 95%;
+    }
+
+    #gameArea {
+        height: 400px;
+    }
+}
