@@ -280,3 +280,8 @@ function randomDiscoGlow(el) {
         0 0 30px ${c3}
     `;
 }
+
+//Apply unlocks AFTER everything is defined
+window.onload = () => {
+    unlockShapes();
+};
