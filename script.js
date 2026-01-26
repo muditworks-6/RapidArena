@@ -281,7 +281,7 @@ function randomDiscoGlow(el) {
     `;
 }
 
-//Apply unlocks AFTER everything is defined
-window.onload = () => {
+//Unlock shapes after page load (safe for GitHub Pages)
+setTimeout(() => {
     unlockShapes();
-};
+}, 100);
